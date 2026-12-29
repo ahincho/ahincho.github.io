@@ -27,7 +27,8 @@ export type YearMonth = `${number}-${number}`;
 export interface Job {
 	readonly id: string;
 	readonly company: string;
-	readonly employment: Employment;
+	/** Omitted when it changed along the way and no single label would be true. */
+	readonly employment?: Employment;
 	readonly modality: Modality;
 	readonly industry: Industry;
 	readonly start: YearMonth;
@@ -69,4 +70,29 @@ export interface Study {
 
 export interface StudyCopy {
 	readonly degree: string;
+	/** A distinction that has to be translated, unlike a grade. */
+	readonly honor?: string;
+}
+
+/** A paper. The title and the venue are quoted as published, so neither is translated. */
+export interface Publication {
+	readonly id: string;
+	readonly title: string;
+	readonly venue: string;
+	readonly year: number;
+	readonly doi: string;
+}
+
+/** Unpaid work for an organization, from joining to leaving across every role held. */
+export interface Community {
+	readonly id: string;
+	readonly organization: string;
+	readonly start: YearMonth;
+	/** null while it is still running. */
+	readonly end: YearMonth | null;
+}
+
+export interface CommunityCopy {
+	readonly role: string;
+	readonly before: string;
 }

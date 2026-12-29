@@ -1,6 +1,6 @@
 ---
 import { translations, getLang } from '../i18n';
-import { jobs, studies } from '../data/experience';
+import { community, jobs, publications, studies } from '../data/experience';
 import { formatCountries, formatPeriod, formatPlace } from '../lib/format';
 import TechPill from './TechPill.astro';
 
@@ -47,7 +47,7 @@ const entries = jobs.map((job) => ({
 						<p class="company">
 							{job.company}
 							<span class="chips">
-								<span class="chip">{t.employment[job.employment]}</span>
+								{job.employment && <span class="chip">{t.employment[job.employment]}</span>}
 								<span class="chip">{t.industry[job.industry]}</span>
 							</span>
 						</p>
@@ -81,6 +81,35 @@ const entries = jobs.map((job) => ({
 							{study.end ? `${study.start} — ${study.end}` : study.start}
 							{study.note ? ` · ${study.note}` : ''}
 						</p>
+						{t.studies[study.id].honor && <p class="honor">{t.studies[study.id].honor}</p>}
+					</div>
+				))
+			}
+		</div>
+		<h3 class="edu-title">{t.beyondTitle}</h3>
+		<div class="education">
+			{
+				publications.map((paper) => (
+					<div class="edu-card">
+						<p class="school">
+							{paper.venue} · {paper.year}
+						</p>
+						<p class="degree">
+							<a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener noreferrer">
+								{paper.title}
+							</a>
+						</p>
+						<p class="edu-meta">{t.publicationLabel}</p>
+					</div>
+				))
+			}
+			{
+				community.map((entry) => (
+					<div class="edu-card">
+						<p class="school">{entry.organization}</p>
+						<p class="degree">{t.community[entry.id].role}</p>
+						<p class="edu-meta">{formatPeriod(entry.start, entry.end, lang, t.present)}</p>
+						<p class="edu-meta">{t.community[entry.id].before}</p>
 					</div>
 				))
 			}
@@ -250,6 +279,12 @@ const entries = jobs.map((job) => ({
 
 	.edu-meta {
 		color: var(--text-faint);
+		font-size: 0.85rem;
+		margin-top: 0.3rem;
+	}
+
+	.honor {
+		color: var(--accent);
 		font-size: 0.85rem;
 		margin-top: 0.3rem;
 	}

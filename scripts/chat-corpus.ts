@@ -9,7 +9,7 @@
 import { writeFile } from 'node:fs/promises';
 import { es } from '../src/i18n/es.ts';
 import { en } from '../src/i18n/en.ts';
-import { jobs, studies } from '../src/data/experience.ts';
+import { community, jobs, publications, studies } from '../src/data/experience.ts';
 import { formatCountries, formatPeriod, formatPlace } from '../src/lib/format.ts';
 
 type Dictionary = typeof es;
@@ -22,9 +22,11 @@ function experienceSection(t: Dictionary, lang: string): string {
 			formatPeriod(job.start, job.end, lang, t.experience.present),
 			formatPlace(job.city, job.countries, lang, t.experience.cities),
 			t.experience.modality[job.modality],
-			t.experience.employment[job.employment],
+			'employment' in job ? t.experience.employment[job.employment] : '',
 			t.experience.industry[job.industry],
-		].join(' · ');
+		]
+			.filter(Boolean)
+			.join(' · ');
 
 		lines.push(`### ${job.company} — ${copy.role}`, meta);
 		if ('markets' in job) {
@@ -41,9 +43,25 @@ function studiesSection(t: Dictionary): string {
 		.map((study) => {
 			const years = study.end ? `${study.start} — ${study.end}` : `${study.start}`;
 			const note = 'note' in study ? ` · ${study.note}` : '';
-			return `- ${study.school}: ${t.experience.studies[study.id].degree} (${years}${note})`;
+			const copy = t.experience.studies[study.id];
+			const honor = 'honor' in copy ? `. ${copy.honor}` : '';
+			return `- ${study.school}: ${copy.degree} (${years}${note})${honor}`;
 		})
 		.join('\n');
+}
+
+function beyondSection(t: Dictionary, lang: string): string {
+	return [
+		// Without the DOI: the output filter drops any link that is not Angel's own.
+		...publications.map(
+			(p) => `- ${t.experience.publicationLabel}: "${p.title}" (${p.venue}, ${p.year})`,
+		),
+		...community.map((entry) => {
+			const copy = t.experience.community[entry.id];
+			const period = formatPeriod(entry.start, entry.end, lang, t.experience.present);
+			return `- ${entry.organization}: ${copy.role} (${period}). ${copy.before}`;
+		}),
+	].join('\n');
 }
 
 /** Only the fields both case studies share; each carries plenty the bot does not need. */
@@ -90,6 +108,9 @@ function document(t: Dictionary, lang: string): string {
 		experienceSection(t, lang),
 		`## ${t.experience.educationTitle}`,
 		studiesSection(t),
+		'',
+		`## ${t.experience.beyondTitle}`,
+		beyondSection(t, lang),
 		'',
 		`## ${t.projects.title}`,
 		projectSection(t.projects.sparkMatch),
