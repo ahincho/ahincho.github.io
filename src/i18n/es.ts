@@ -1,5 +1,5 @@
-import type { JobCopy, StudyCopy } from '../domain/experience';
-import type { JobId, StudyId } from '../data/experience';
+import type { CommunityCopy, JobCopy, StudyCopy } from '../domain/experience';
+import type { CommunityId, JobId, StudyId } from '../data/experience';
 
 export const es = {
 	meta: {
@@ -33,7 +33,7 @@ export const es = {
 		githubAria: 'GitHub de Angel Hincho',
 		linkedinAria: 'LinkedIn de Angel Hincho',
 		whoami: 'Angel Hincho · Bachiller en Ing. de Sistemas',
-		now: 'Especialización IA Generativa & MLOps — UNI',
+		now: 'Agentes de IA, backend y DevSecOps',
 		visits: { one: 'visita única', other: 'visitas únicas' },
 		downloads: { one: 'descarga del CV', other: 'descargas del CV' },
 		questions: { one: 'pregunta al asistente', other: 'preguntas al asistente' },
@@ -50,12 +50,12 @@ export const es = {
 		paragraphs: [
 			'Soy bachiller en Ingeniería de Sistemas por la UNSA (Arequipa) y llevo más de 5 años construyendo software que llega a producción: plataformas educativas con cientos de miles de usuarios, soluciones de e-commerce y sistemas de ventas desplegados en varios países. Me muevo con la misma comodidad en el backend (Spring Boot, NestJS), el frontend (React, Angular) y el pipeline que lo lleva todo a la nube.',
 			'Mi sello es el enfoque <strong>DevSecOps</strong>: pipelines de CI/CD con análisis de seguridad SAST/DAST, calidad medible con quality gates y observabilidad distribuida. Creo en acelerar el <em>time to market</em> sin hipotecar la calidad del software.',
-			'Hoy mi energía está en la <strong>IA Generativa y MLOps</strong>: termino la especialización en la UNI mientras construyo Spark Match, un copiloto de orientación vocacional basado en agentes LLM sobre AWS Bedrock.',
+			'Hoy mi energía está en la <strong>IA Generativa y MLOps</strong>: en la UTP lideré un agente RAG en producción que usan estudiantes y personal de atención, y terminé la especialización de la UNI con Spark Match, un copiloto de orientación vocacional basado en agentes LLM sobre AWS Bedrock.',
 		],
 		focusTitle: 'Enfoque actual',
 		focus: [
 			'IA Generativa & MLOps',
-			'Agentes LLM (LangChain · LangGraph)',
+			'Agentes LLM y RAG (LangGraph · Strands)',
 			'Arquitecturas serverless y event-driven',
 			'AI-SDLC: desarrollo asistido por agentes',
 		],
@@ -123,7 +123,7 @@ export const es = {
 				'lideré el diseño y la construcción de la plataforma de punta a punta — infraestructura, CI/CD, backend, frontend y el deep agent (400+ commits) — junto a mi equipo de apoyo en la investigación académica.',
 			links: [
 				{ href: 'https://github.com/spark-match', label: 'Organización en GitHub' },
-				{ href: 'https://github.com/spark-match/spark-match-08-deep-agent', label: 'Deep agent' },
+				{ href: 'https://github.com/spark-match/spark-match-07-deep-agent', label: 'Deep agent' },
 				{
 					href: 'https://github.com/spark-match/spark-match-02-infrastructure',
 					label: 'Infraestructura',
@@ -139,7 +139,7 @@ export const es = {
 			description:
 				'La fontanería que toda empresa reescribe en cada servicio — estándar de API, observabilidad, seguridad y convenciones de build — resuelta una vez, versionada y publicada. Un núcleo en Java puro, sin dependencias de framework, y encima adaptadores finos para Spring Boot, Quarkus y NestJS.',
 			figures: [
-				{ value: '30', label: 'repositorios públicos' },
+				{ value: '40+', label: 'repositorios públicos' },
 				{ value: '3', label: 'stacks soportados' },
 				{ value: '7', label: 'librerías de núcleo sin framework' },
 			],
@@ -180,7 +180,7 @@ export const es = {
 			],
 			roleLabel: 'Mi rol:',
 			roleText:
-				'diseño y construyo la plataforma entera — la arquitectura, los 30 repositorios, los pipelines reutilizables y la documentación.',
+				'diseño y construyo la plataforma entera — la arquitectura, los más de 40 repositorios, los pipelines reutilizables y la documentación.',
 			cta: 'Ver el caso de estudio',
 			back: 'Volver al portafolio',
 			detailMeta: {
@@ -191,17 +191,17 @@ export const es = {
 			links: [
 				{
 					href: 'https://github.com/ahincho?tab=repositories&q=nova',
-					label: 'Los 30 repositorios',
+					label: 'Todos los repositorios',
 				},
 				{
-					href: 'https://github.com/ahincho/nova-java-api-standard',
+					href: 'https://github.com/ahincho/nova-java-01-api-standard',
 					label: 'Núcleo: estándar de API',
 				},
 				{
-					href: 'https://github.com/ahincho/nova-java-architecture-rules',
+					href: 'https://github.com/ahincho/nova-java-07-architecture-rules',
 					label: 'Reglas de arquitectura',
 				},
-				{ href: 'https://github.com/ahincho/nova-docs', label: 'ADRs y documentación' },
+				{ href: 'https://github.com/ahincho/nova-shared-01-docs', label: 'ADRs y documentación' },
 			],
 		},
 		assistant: {
@@ -301,17 +301,23 @@ export const es = {
 			utp: {
 				role: 'FullStack & DevSecOps Engineer',
 				bullets: [
-					'Desarrollo de UTP+Class, la plataforma de aprendizaje oficial usada por más de 300 000 alumnos, sobre 20+ microservicios orientados a eventos.',
-					'Estandaricé pipelines de CI/CD con pruebas SAST/DAST y lideré la migración integral de Azure DevOps a GitHub sin interrupciones operativas.',
-					'Implanté desarrollo asistido por agentes de codificación (AI-SDLC), reduciendo un 30% los tiempos de análisis, desarrollo y pruebas.',
+					'Lideré un agente RAG en producción que resuelve dudas sobre servicios académicos. Lo usan estudiantes de pregrado y postgrado y el personal que los atiende. Hecho con Strands, Bedrock Knowledge Bases y AgentCore, y evaluado con un golden set en DeepEval y un LLM como juez.',
+					'Lideré la puesta en producción de una plataforma de 29 microservicios en AWS ECS Fargate y su migración de x86 a ARM, que redujo cerca de un 25% el costo de cómputo.',
+					'Desarrollé la nueva plataforma unificada de desarrollo digital con Quarkus, NestJS y micro-frontends en React, además de servicios en Python con Flask, FastAPI y Redis.',
+					'Construí la observabilidad con OpenTelemetry y Grafana, con librerías propias para Quarkus y NestJS adoptadas por 29 microservicios.',
+					'Estandaricé el CI/CD de más de 40 repositorios con controles DevSecOps y lideré la migración de Azure DevOps a GitHub sin interrupciones del servicio.',
+					'Implanté el desarrollo asistido por agentes de IA (AI-SDLC), que redujo un 30% los tiempos de análisis, desarrollo y pruebas.',
+					'Desarrollé el backend de UTP+Class, la plataforma oficial de aprendizaje, usada por más de 300 000 alumnos.',
 				],
 			},
 			claro: {
-				role: 'Senior FullStack Engineer',
+				role: 'Senior FullStack & Cloud Engineer',
 				bullets: [
-					'Plataforma de ventas convergente multi-país: 30+ microservicios serverless desplegados en 4 países y 12 ambientes.',
-					'Lideré la migración de la arquitectura mono-país a multi-país y la modernización hacia NestJS, micro-frontends en Angular e Ionic.',
-					'Pipelines centralizados y reutilizables con GitHub Actions, escaneo con CodeQL y despliegues automatizados con Terraform y AWS SAM.',
+					'Plataforma serverless de ventas en campo usada por más de 2 000 vendedores: 30+ microservicios desplegados en 4 países y 12 ambientes.',
+					'Lideré la migración de un solo país a una arquitectura multi-país y propuse el estándar hexagonal con DDD y EventBridge para reconstruirla con NestJS y Angular, mientras el equipo crecía de 2 a unas 15 personas.',
+					'Creé pipelines reutilizables con GitHub Actions, adoptados por 16 repositorios, que reemplazaron despliegues manuales de 1 a 4 horas, y llevé la infraestructura a código con AWS SAM, CloudFormation y Terraform.',
+					'Reduje costos de AWS apagando por horario un endpoint de SageMaker con GPU y reemplazando un clúster de Redshift encendido 24/7 por un flujo serverless.',
+					'Co-lideré la migración del frontend de Nuxt 2 a Nuxt 4 con TypeScript, apoyado en agentes de IA.',
 				],
 			},
 			falabella: {
@@ -347,10 +353,25 @@ export const es = {
 		} satisfies Record<JobId, JobCopy>,
 		educationTitle: 'Formación',
 		studies: {
-			'unsa-degree': { degree: 'Bachiller en Ingeniería de Sistemas' },
+			'unsa-degree': {
+				degree: 'Bachiller en Ingeniería de Sistemas',
+				honor: 'Primer puesto de la promoción 2024',
+			},
 			'uni-specialization': { degree: 'Especialización en IA Generativa & MLOps' },
 			'unsa-language-centre': { degree: 'Inglés — nivel intermedio' },
 		} satisfies Record<StudyId, StudyCopy>,
+		beyondTitle: 'Publicación y voluntariado',
+		publicationLabel: 'Artículo indexado en Scopus',
+		community: {
+			nxtep: {
+				role: 'Líder Técnico de Desarrollo',
+				before: 'Antes, Desarrollador FullStack',
+			},
+			'acm-unsa': {
+				role: 'Secretario de Desarrollo de Software y Gestión de Proyectos',
+				before: 'Antes, miembro',
+			},
+		} satisfies Record<CommunityId, CommunityCopy>,
 	},
 	skills: {
 		eyebrow: 'stack',
@@ -367,6 +388,7 @@ export const es = {
 					'NestJS',
 					'Python',
 					'FastAPI',
+					'Flask',
 					'.NET',
 				],
 			},
@@ -384,6 +406,7 @@ export const es = {
 					'SonarCloud',
 					'SAST/DAST',
 					'OpenTelemetry',
+					'Grafana',
 					'Keycloak',
 				],
 			},
@@ -393,15 +416,19 @@ export const es = {
 					'LangChain',
 					'LangGraph',
 					'Deep Agents',
+					'Strands',
 					'RAG',
 					'Amazon Bedrock',
+					'AgentCore',
 					'Azure OpenAI',
+					'LangSmith',
+					'DeepEval',
 					'MLflow',
 					'DVC',
 					'Hugging Face',
 				],
 			},
-			{ name: 'Bases de datos', items: ['PostgreSQL', 'MySQL', 'DynamoDB', 'SQLite'] },
+			{ name: 'Bases de datos', items: ['PostgreSQL', 'MySQL', 'DynamoDB', 'Redis', 'SQLite'] },
 			{
 				name: 'Prácticas',
 				items: ['Scrum', 'DDD', 'Event-Driven', 'Micro-frontends', 'AI-SDLC', 'OpenAPI'],
@@ -434,7 +461,7 @@ export const es = {
 			'¿Qué experiencia tiene liderando migraciones?',
 			'¿Ha trabajado en remoto para otros países?',
 			'¿Qué hizo exactamente en Spark Match?',
-			'¿Cuál es su nivel de inglés?',
+			'¿Qué experiencia tiene con agentes RAG en producción?',
 		],
 		placeholder: 'Escribe tu pregunta…',
 		send: 'Enviar',

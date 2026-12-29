@@ -20,6 +20,10 @@ const TEXT_ONLY = new Set([
 	'Micro-frontends',
 	'AI-SDLC',
 	'Deep Agents',
+	'Strands',
+	'AgentCore',
+	'DeepEval',
+	'LangSmith',
 	'RAG',
 	'SAST/DAST',
 ]);

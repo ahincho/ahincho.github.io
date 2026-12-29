@@ -1,4 +1,4 @@
-import type { Job, Study } from '../domain/experience';
+import type { Community, Job, Publication, Study } from '../domain/experience';
 
 /**
  * The career timeline as facts. Nothing here is translated: the role titles and
@@ -11,14 +11,27 @@ export const jobs = [
 	{
 		id: 'utp',
 		company: 'Universidad Tecnológica del Perú (UTP)',
-		employment: 'staff',
+		// No `employment`: it changed during the engagement, so one label would be wrong.
 		modality: 'remote',
 		industry: 'education',
 		start: '2024-01',
-		end: '2026-03',
+		end: '2026-11',
 		city: 'Lima',
 		countries: ['PE'],
-		tags: ['Java', 'Spring Boot', 'React', 'NestJS', 'AWS', 'Azure', 'SonarCloud'],
+		tags: [
+			'Java',
+			'Quarkus',
+			'Spring Boot',
+			'NestJS',
+			'Python',
+			'React',
+			'AWS',
+			'Amazon Bedrock',
+			'Strands',
+			'Redis',
+			'OpenTelemetry',
+			'SonarCloud',
+		],
 	},
 	{
 		id: 'claro',
@@ -28,12 +41,12 @@ export const jobs = [
 		employment: 'freelance',
 		modality: 'remote',
 		industry: 'telecom',
-		start: '2025-05',
-		end: '2026-03',
+		start: '2025-04',
+		end: '2026-09',
 		city: 'Ciudad de Guatemala',
 		countries: ['GT'],
 		markets: ['GT', 'HN', 'CR', 'NI'],
-		tags: ['TypeScript', 'NestJS', 'Angular', 'Ionic', 'AWS', 'Terraform', 'DynamoDB'],
+		tags: ['TypeScript', 'NestJS', 'Vue', 'Angular', 'Ionic', 'AWS', 'Terraform', 'DynamoDB'],
 	},
 	{
 		id: 'falabella',
@@ -111,3 +124,21 @@ export const studies = [
 ] as const satisfies readonly Study[];
 
 export type StudyId = (typeof studies)[number]['id'];
+
+export const publications = [
+	{
+		id: 'lung-cancer-risk',
+		title:
+			'Prediction of Lung Cancer Risk Through Machine Learning Based on Lifestyle Questionnaire Data',
+		venue: 'IEEE ICA-ACCA',
+		year: 2024,
+		doi: '10.1109/ICA-ACCA62622.2024.10766818',
+	},
+] as const satisfies readonly Publication[];
+
+export const community = [
+	{ id: 'nxtep', organization: 'NXTEP', start: '2024-08', end: null },
+	{ id: 'acm-unsa', organization: 'ACM UNSA', start: '2023-07', end: '2025-12' },
+] as const satisfies readonly Community[];
+
+export type CommunityId = (typeof community)[number]['id'];
